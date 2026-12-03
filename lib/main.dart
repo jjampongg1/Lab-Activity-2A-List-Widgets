@@ -1,16 +1,38 @@
-import 'package:material_ui/material_ui.dart';
+
+import 'package:flutter/material.dart';
+import 'package:flutter_screenutil/flutter_screenutil.dart';
+
+import 'constants.dart';
+import 'screens/home_screen.dart';
 
 void main() {
-  runApp(const MainApp());
+  runApp(const MyApp());
 }
 
-class MainApp extends StatelessWidget {
-  const MainApp({super.key});
+class MyApp extends StatelessWidget {
+  const MyApp({super.key});
 
   @override
   Widget build(BuildContext context) {
-    return const MaterialApp(
-      home: Scaffold(body: Center(child: Text('Hello World!'))),
+    return ScreenUtilInit(
+      designSize: const Size(412, 715),
+      minTextAdapt: true,
+      splitScreenMode: true,
+      builder: (context, child) {
+        return MaterialApp(
+          debugShowCheckedModeBanner: false,
+          title: 'Fishbook',
+          theme: ThemeData(
+            useMaterial3: true,
+            scaffoldBackgroundColor: FB_LIGHT_PRIMARY,
+            colorScheme: ColorScheme.fromSeed(
+              seedColor: FB_PRIMARY,
+            ),
+          ),
+          home: child,
+        );
+      },
+      child: const HomeScreen(),
     );
   }
 }
